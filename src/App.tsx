@@ -4,8 +4,12 @@ import { Layout } from '@/components/layout/Layout'
 import { DashboardPage } from '@/pages/DashboardPage'
 import { MonitorPage } from '@/pages/MonitorPage'
 import { AlertsPage } from '@/pages/AlertsPage'
-import { PoolPage } from '@/pages/PoolPage'
+import { PoolChannelsPage } from '@/pages/PoolChannelsPage'
+import { PoolGroupsPage } from '@/pages/PoolGroupsPage'
+import { PoolTokensPage } from '@/pages/PoolTokensPage'
+import { PoolUsagePage } from '@/pages/PoolUsagePage'
 import { GuardianPage } from '@/pages/GuardianPage'
+import { GuardianSettingsPage } from '@/pages/GuardianSettingsPage'
 import { ChaosPage } from '@/pages/ChaosPage'
 import { FrontendMonitorPage } from '@/pages/FrontendMonitorPage'
 
@@ -27,8 +31,15 @@ export default function App() {
             <Route path="/" element={<DashboardPage />} />
             <Route path="/monitor" element={<MonitorPage />} />
             <Route path="/alerts" element={<AlertsPage />} />
-            <Route path="/pool" element={<PoolPage />} />
-            <Route path="/guardian" element={<GuardianPage />} />
+            {/* 号池管理 */}
+            <Route path="/pool/channels" element={<PoolChannelsPage />} />
+            <Route path="/pool/groups" element={<PoolGroupsPage />} />
+            <Route path="/pool/tokens" element={<PoolTokensPage />} />
+            <Route path="/pool/usage" element={<PoolUsagePage />} />
+            {/* 安全网关 */}
+            <Route path="/guardian/logs" element={<GuardianPage />} />
+            <Route path="/guardian/settings" element={<GuardianSettingsPage />} />
+            {/* 测试 */}
             <Route path="/chaos" element={<ChaosPage />} />
             <Route path="/frontend" element={<FrontendMonitorPage />} />
           </Route>

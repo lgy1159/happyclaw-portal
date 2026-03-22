@@ -10,7 +10,7 @@ interface BalanceCardProps {
 /** 余额概览卡片 */
 export function BalanceCard({ totalBalance, activeChannels, totalChannels }: BalanceCardProps) {
   return (
-    <Card>
+    <Card className="hover:-translate-y-0.5 transition-transform">
       <CardContent className="p-4">
         <div className="flex items-center gap-3">
           <div className="rounded-lg bg-green-50 p-2.5">

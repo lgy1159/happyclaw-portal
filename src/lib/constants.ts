@@ -26,16 +26,17 @@ export function getHealthLabel(score: number): string {
   return 'CRITICAL'
 }
 
-/** 侧边栏导航项 */
-export const NAV_ITEMS = [
-  { path: '/', label: '仪表盘', icon: 'LayoutDashboard' },
-  { path: '/monitor', label: '监控', icon: 'Activity' },
-  { path: '/alerts', label: '告警', icon: 'Bell' },
-  { path: '/pool', label: '号池', icon: 'Database' },
-  { path: '/guardian', label: '网关', icon: 'Shield' },
-  { path: '/chaos', label: '安全测试', icon: 'Bug' },
-  { path: '/frontend', label: '前端监控', icon: 'Monitor' },
-] as const
-
 /** 轮询间隔（毫秒） */
 export const POLL_INTERVAL = 30_000
+
+/** 图表颜色方案 */
+export const CHART_COLORS = [
+  '#0d9488', // teal-600
+  '#10b981', // emerald-500
+  '#06b6d4', // cyan-500
+  '#0ea5e9', // sky-500
+  '#6366f1', // indigo-500
+  '#8b5cf6', // violet-500
+  '#ec4899', // pink-500
+  '#f59e0b', // amber-500
+] as const

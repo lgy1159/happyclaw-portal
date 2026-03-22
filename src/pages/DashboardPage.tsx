@@ -14,7 +14,7 @@ export function DashboardPage() {
   const { data: alerts } = useAlerts()
 
   return (
-    <div className="space-y-6">
+    <div className="space-y-6 animate-in fade-in duration-300">
       {/* 第一行：健康评分 + 服务状态 */}
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
         <div className="flex justify-center items-center">

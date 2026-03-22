@@ -32,3 +32,48 @@ export interface Fingerprint {
   requestCount: number
   suspicious: boolean
 }
+
+/** IP 规则 */
+export interface IpRule {
+  id: string
+  type: 'whitelist' | 'blacklist'
+  value: string
+  description: string
+  createdAt: string
+}
+
+/** 域名白名单 */
+export interface DomainRule {
+  id: string
+  pattern: string
+  description: string
+  createdAt: string
+}
+
+/** CSP 配置 */
+export interface CspConfig {
+  scriptSrc: string[]
+  styleSrc: string[]
+  connectSrc: string[]
+  imgSrc: string[]
+  defaultSrc: string[]
+}
+
+/** 限流规则 */
+export interface RateLimitRule {
+  id: string
+  name: string
+  scope: 'global' | 'per-user' | 'per-path'
+  path?: string
+  rpm: number
+  tpm: number
+  enabled: boolean
+}
+
+/** Token 安全配置 */
+export interface TokenSecurityConfig {
+  serverSecret: string
+  tokenTtlMinutes: number
+  rotationEnabled: boolean
+  rotationIntervalHours: number
+}
