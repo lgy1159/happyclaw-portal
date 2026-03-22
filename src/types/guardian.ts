@@ -1,28 +1,41 @@
-/** 审计日志条目 */
+/** 审计日志条目（匹配 Guardian model.AuditLog） */
 export interface AuditLog {
-  id: string
+  id: number
   timestamp: string
-  action: string
-  userId: string
-  ip: string
+  user_id: string
+  session_id: string
+  method: string
   path: string
-  statusCode: number
-  duration: number
-  details: string
+  status_code: number
+  source_ip: string
+  user_agent: string
+  latency_ms: number
+  token_usage: number
+  fingerprint_score: number
+  suspicious: boolean
 }
 
-/** 活跃会话 */
+/** Guardian 会话（匹配 Guardian model.Session） */
 export interface Session {
   id: string
-  userId: string
-  ip: string
-  userAgent: string
-  createdAt: string
-  lastActiveAt: string
-  requestCount: number
+  user_id: string
+  container_id: string
+  group_folder: string
+  source_ip: string
+  created_at: string
+  expires_at: string
+  last_active_at: string
 }
 
-/** 指纹信息 */
+/** Guardian 系统统计（匹配 Guardian model.Stats） */
+export interface GuardianStats {
+  active_sessions: number
+  total_requests: number
+  suspicious_requests: number
+  rejected_requests: number
+}
+
+/** 指纹信息（Guardian 无此端点，保留用于前端 mock） */
 export interface Fingerprint {
   hash: string
   ip: string

@@ -14,7 +14,7 @@ export function AuditLogTable({ logs }: AuditLogTableProps) {
       <TableHeader>
         <TableRow>
           <TableHead>时间</TableHead>
-          <TableHead>操作</TableHead>
+          <TableHead>方法</TableHead>
           <TableHead>用户</TableHead>
           <TableHead>IP</TableHead>
           <TableHead>路径</TableHead>
@@ -27,19 +27,19 @@ export function AuditLogTable({ logs }: AuditLogTableProps) {
           <TableRow key={log.id}>
             <TableCell className="text-xs text-slate-500">{formatDateTime(log.timestamp)}</TableCell>
             <TableCell>
-              <Badge variant={log.action.includes('fail') ? 'danger' : 'default'}>
-                {log.action}
+              <Badge variant={log.suspicious ? 'danger' : 'default'}>
+                {log.method}
               </Badge>
             </TableCell>
-            <TableCell className="font-medium">{log.userId}</TableCell>
-            <TableCell className="text-xs font-mono">{log.ip}</TableCell>
+            <TableCell className="font-medium">{log.user_id}</TableCell>
+            <TableCell className="text-xs font-mono">{log.source_ip}</TableCell>
             <TableCell className="text-xs font-mono max-w-[200px] truncate">{log.path}</TableCell>
             <TableCell>
-              <Badge variant={log.statusCode >= 400 ? 'danger' : 'success'}>
-                {log.statusCode}
+              <Badge variant={log.status_code >= 400 ? 'danger' : 'success'}>
+                {log.status_code}
               </Badge>
             </TableCell>
-            <TableCell className="text-xs">{log.duration}ms</TableCell>
+            <TableCell className="text-xs">{log.latency_ms}ms</TableCell>
           </TableRow>
         ))}
       </TableBody>
